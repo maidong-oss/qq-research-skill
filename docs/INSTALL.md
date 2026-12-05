@@ -3,7 +3,7 @@
 安装范围优先选一个测试项目。在已有 MCP 的情况下，确认连接器来源和当前群授权。没有 MCP 时，按 QQ Knowledge MCP 的开发者安装指南使用源码运行；可以先用合成示例。 [连接器安装说明](https://github.com/maidong-oss/qq-knowledge-mcp/blob/main/docs/DEVELOPMENT.md)
 
 1. 从经审核的来源取得本项目的 `skills/qq-research/`，阅读 `SKILL.md`。
-2. 将整个目录复制到测试项目的 `.agents/skills/qq-research/`。如该位置已有同名 Skill，先核对内容并保留原来的文件，或改用新的测试项目。检查 Codex 已有项目级和用户级副本，评测时仅加载你准备比较的版本。
+2. 用同一预览发行的 `SHA256SUMS.txt` 核对下载的 ZIP，再解压并将整个目录复制到测试项目的 `.agents/skills/qq-research/`。如该位置已有自行修改的同名 Skill，请保留它并另建测试项目。检查项目级和用户级副本，评测时仅加载待比较的版本。
 3. 在该项目开启新 Codex 会话。首次可用 `$qq-research` 明确调用。评测自主触发时，直接问技术问题，不提示技能名、工具名或答案。
 4. 用合成数据验证。若工具不可用，检查 Codex 发现的 MCP 服务和权限。完整模型评测见套件文档。 [评测说明](../evals/README.md)
 
@@ -11,6 +11,6 @@
 
 ## English
 
-Set up QQ Knowledge MCP from its reviewed source and start with synthetic data. Copy `skills/qq-research/` to `.agents/skills/qq-research/` within a dedicated test project. Back up any existing copy or choose a clean test project. Check for duplicate project-level and user-level copies before attributing a result to a version.
+Set up QQ Knowledge MCP from its reviewed source and start with synthetic data. Verify the downloaded ZIP against `SHA256SUMS.txt` from the same preview. Extract it, then copy `skills/qq-research/` to `.agents/skills/qq-research/` within a dedicated test project. If you have a customized copy, leave it in place and choose a clean test project. Check for duplicate project-level and user-level copies before attributing a result to a version.
 
 Start a new Codex session in that project. `$qq-research` explicitly invokes the skill. For an autonomous retrieval evaluation, ask the neutral technical question without naming the skill, tools, or answer. To roll back, remove the project-local copy you added or restore its backup.

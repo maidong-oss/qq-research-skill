@@ -2,7 +2,7 @@
 
 Help Codex consult authorized QQ group knowledge while solving technical problems, check later corrections, and cite the source discussion or file.
 
-**Independent skill candidate under review.** The skill guides evidence retrieval and citation. QQ Knowledge MCP reads the local index and enforces group authorization. Synthetic examples work without signing in to QQ. [QQ Knowledge MCP source](https://github.com/maidong-oss/qq-knowledge-mcp)
+**Independent skill preview `0.1.0-rc.1`.** The skill guides evidence retrieval and citation. QQ Knowledge MCP reads the local index and enforces group authorization. Synthetic examples work without signing in to QQ. [QQ Knowledge MCP source](https://github.com/maidong-oss/qq-knowledge-mcp)
 
 [简体中文](README.md) · [Installation](docs/INSTALL.md) · [Compatibility](docs/COMPATIBILITY.md) · [Sync](docs/SYNC.md) · [Feedback and privacy](SECURITY.md)
 
@@ -14,6 +14,12 @@ Help Codex consult authorized QQ group knowledge while solving technical problem
 - State when the index or connection cannot supply enough evidence.
 
 Try asking which timeout the synthetic Dawn Queue Probe project (黎明队列探针) currently uses and whether earlier guidance was retired. The fixture withdraws 12 seconds, adopts 47 seconds, and identifies the correction as `qqk://group/10001/message/109`. This is the expected answer from the fixture. Model performance is assessed from actual evaluation records. [Synthetic evaluation](evals/README.md)
+
+## Evaluation status
+
+In one synthetic case, two independent model turns used a bridge to local read functions with each skill already loaded. Both found that the 21-second proposal had been withdrawn, adopted 52 seconds, and cited the correction. Native Codex discovery, stdio acceptance, and the full 11-case A/B remain pending. One case cannot establish overall performance. [Evidence scope](docs/COMPATIBILITY.md)
+
+Try the synthetic cases and report successes, wrong answers, connection failures, and missed triggers. [Trial instructions](evals/README.md) · [Trial feedback](https://github.com/maidong-oss/qq-research-skill/issues/new?template=feedback.yml)
 
 ## Data boundaries
 

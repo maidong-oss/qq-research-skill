@@ -2,7 +2,7 @@
 
 让 Codex 在解决技术问题时查阅经过授权的 QQ 群经验，核对后续纠错，并引用原始消息或群文件。
 
-**本仓库是独立 Skill 候选，等待审核。** Skill 提供检索和证据判断指引，QQ Knowledge MCP 负责读取本地索引和验证群授权。合成数据可用于试用，无需 QQ 登录。 [QQ Knowledge MCP 源码](https://github.com/maidong-oss/qq-knowledge-mcp)
+**独立 Skill 预览版 `0.1.0-rc.1`。** Skill 提供检索和证据判断指引，QQ Knowledge MCP 负责读取本地索引和验证群授权。合成数据可用于试用，无需 QQ 登录。 [QQ Knowledge MCP 源码](https://github.com/maidong-oss/qq-knowledge-mcp)
 
 [English](README.en.md) · [安装](docs/INSTALL.md) · [兼容性](docs/COMPATIBILITY.md) · [同步](docs/SYNC.md) · [反馈与隐私](SECURITY.md)
 
@@ -14,6 +14,12 @@
 - 在索引覆盖不足或服务不可用时，明确指出证据缺口。
 
 安装后可直接问「黎明队列探针现在采用的等待时长是多少，有没有过时方案？」。合成示例中，12 秒旧方案被后续讨论撤回，纠正值为 47 秒。可核对的来源是 `qqk://group/10001/message/109`。示例给出人工验收预期，实际模型表现以评测记录为准。 [合成评测](evals/README.md)
+
+## 评测进度
+
+在一个预先加载 Skill 的合成题中，两个独立模型回合通过本地读取函数桥接，均识别 21 秒被撤回、采用 52 秒，并引用纠错消息。原生 Codex 自动发现、stdio 验收和完整 11 题 A/B 仍待完成。单题结果无法衡量整体性能。 [实测范围](docs/COMPATIBILITY.md)
+
+欢迎使用同一组合成题试用并反馈。通过、答错、连接失败和未触发都值得记录。 [试用方法](evals/README.md) · [试用反馈](https://github.com/maidong-oss/qq-research-skill/issues/new?template=feedback.yml)
 
 ## 数据边界
 

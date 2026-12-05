@@ -8,6 +8,12 @@
 | CPython 3.14.10 Windows `9306bb0` | 同一工具接口。该 Windows 冻结候选仅留作审批和历史验收，公开二进制暂缓。 |
 | Codex Skill 与 stdio MCP / Codex with stdio MCP | 建议在独立项目做同模型、同数据、同提示的对照。Skill 格式、工具协议和真实模型行为是独立的验收项。 |
 
+## 评测证据 / Evaluation evidence
+
+合成桥接单题中，原版 7 次、候选 6 次读取均成功。两次答复都采用 52 秒并引用 `qqk://group/10001/message/212`。原生无 MCP 连通性对照超时，stdio 探针未完成初始化。自动发现和完整 11 题模型对照仍待社区验证。单题的调用次数无法推断总体成本或准确率。
+
+Both turns found the same 52-second correction in one synthetic case. The baseline made seven successful reads and the candidate made six. The native connectivity control timed out, and the stdio probe did not complete initialization. Community trials can supply evidence for native discovery and the remaining cases. [Evaluation suite](../evals/README.md)
+
 ## MCP 接口
 
 | 工具 | 参数与范围 |
