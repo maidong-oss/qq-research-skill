@@ -1,0 +1,42 @@
+name: "Skill 反馈 / Skill feedback"
+description: "提交可重现的安装、检索策略或引用反馈 / Report reproducible skill behavior"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        仅提交合成用例和脱敏结果。漏洞反馈请阅读 SECURITY.md。
+        Use synthetic fixtures and redacted results only. See SECURITY.md for vulnerability reporting.
+  - type: dropdown
+    id: category
+    attributes:
+      label: "分类 / Category"
+      options:
+        - "安装与发现 / Installation and discovery"
+        - "检索与上下文 / Retrieval and context"
+        - "纠错与引用 / Corrections and citations"
+        - "兼容性 / Compatibility"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: "Skill、MCP 与 Codex 版本 / Versions"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: "执行证据 / Execution evidence"
+      options:
+        - "真实模型回合 / Actual model turn"
+        - "协议或离线检查 / Protocol or offline check"
+        - "尚未执行 / Not run"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "合成用例、预期与实际结果 / Synthetic case, expectation and outcome"
+      description: "无需完整日志。不要上传凭证、索引、私人消息或群文件。 / Omit raw logs and private data."
+    validations:
+      required: true
