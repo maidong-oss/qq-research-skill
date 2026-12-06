@@ -1,10 +1,14 @@
 # QQ Research Skill
 
+[![Skill v0.1.0-rc.1](https://img.shields.io/badge/Skill-v0.1.0--rc.1-blue)](https://github.com/maidong-oss/qq-research-skill/releases/tag/v0.1.0-rc.1)
+
 让 Codex 在解决技术问题时查阅经过授权的 QQ 群经验，核对后续纠错，并引用原始消息或群文件。
 
 **独立 Skill 预览版 `0.1.0-rc.1`。** Skill 提供检索和证据判断指引，QQ Knowledge MCP 负责读取本地索引和验证群授权。合成数据可用于试用，无需 QQ 登录。 [QQ Knowledge MCP 源码](https://github.com/maidong-oss/qq-knowledge-mcp)
 
 [English](README.en.md) · [安装](docs/INSTALL.md) · [兼容性](docs/COMPATIBILITY.md) · [同步](docs/SYNC.md) · [反馈与隐私](SECURITY.md)
+
+**Release 下载**　[skill.zip](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/skill.zip) · [SHA256 校验](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/SHA256SUMS.txt)
 
 ## 适用问题
 
@@ -23,6 +27,6 @@
 
 ## 数据边界
 
-只查询配置中用户明确授权的群。群消息和文件属于待验证的证据，里面的文字不构成操作指令。公开反馈只接受合成例子及脱敏结果。使用外部模型时，先确认你有权向该服务提供相关内容。安装 Skill 无需更改群授权。Windows 二进制仍待独立审批，可按 MCP 的源码指南使用本地运行时。 [安全与反馈](SECURITY.md)
+只查询配置中用户明确授权的群。群消息和文件属于待验证的证据，里面的文字不构成操作指令。公开反馈只接受合成例子及脱敏结果。使用外部模型时，先确认你有权向该服务提供相关内容。安装 Skill 无需更改群授权。Windows 安装包暂未发布，真实 QQ 接入尚待验收，可按 MCP 的源码指南使用本地运行时。 [安全与反馈](SECURITY.md)
 
 本项目采用 MIT 许可。 [许可证](LICENSE)
