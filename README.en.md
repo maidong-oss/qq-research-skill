@@ -1,16 +1,16 @@
 # QQ Research Skill
 
-[![Skill v0.1.0-rc.1](https://img.shields.io/badge/Skill-v0.1.0--rc.1-blue)](https://github.com/maidong-oss/qq-research-skill/releases/tag/v0.1.0-rc.1)
+[![Skill v0.1.0-rc.2](https://img.shields.io/badge/Skill-v0.1.0--rc.2-blue)](https://github.com/maidong-oss/qq-research-skill/releases/tag/v0.1.0-rc.2)
 
 Help Codex consult authorized QQ group knowledge while solving technical problems, check later corrections, and cite the source discussion or file.
 
-**Independent skill preview `0.1.0-rc.1`.** The skill guides evidence retrieval and citation. QQ Knowledge MCP reads the local index and enforces group authorization. Synthetic examples work without signing in to QQ. [QQ Knowledge MCP source](https://github.com/maidong-oss/qq-knowledge-mcp)
+**Independent skill preview `0.1.0-rc.2`.** The skill guides evidence retrieval and citation. QQ Knowledge MCP reads the local index and enforces group authorization. Synthetic examples work without signing in to QQ. [QQ Knowledge MCP source](https://github.com/maidong-oss/qq-knowledge-mcp)
 
 [简体中文](README.md) · [Installation](docs/INSTALL.md) · [Compatibility](docs/COMPATIBILITY.md) · [Sync](docs/SYNC.md) · [Feedback and privacy](SECURITY.md)
 
-**Release downloads**　[skill.zip](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/skill.zip) · [SHA256 checksums](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/SHA256SUMS.txt)
+**Release downloads**　[skill.zip](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.2/skill.zip) · [SHA256 checksums](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.2/SHA256SUMS.txt)
 
-The `0.1.0-rc.2` candidate updates the synthetic evaluator and is awaiting release approval. QQ Knowledge MCP source ships the same Skill instructions and supports an offline trial. [MCP source ZIP](https://github.com/maidong-oss/qq-knowledge-mcp/archive/fd25074173f380079bd93b4252280093146d1996.zip) · [MCP synthetic trial](https://github.com/maidong-oss/qq-knowledge-mcp/blob/fd25074173f380079bd93b4252280093146d1996/docs/SOURCE_TRIAL.md)
+The `0.1.0-rc.2` preview updates the synthetic evaluator. QQ Knowledge MCP source ships the same Skill instructions and supports an offline trial. [MCP source ZIP](https://github.com/maidong-oss/qq-knowledge-mcp/releases/download/source-v0.2.0-rc.3-onboarding2/QQKnowledge-0.2.0-rc.3-onboarding2-source.zip) · [MCP synthetic trial](https://github.com/maidong-oss/qq-knowledge-mcp/releases/download/source-v0.2.0-rc.3-onboarding2/SOURCE_TRIAL.md) · [MCP source-only pre-release](https://github.com/maidong-oss/qq-knowledge-mcp/releases/tag/source-v0.2.0-rc.3-onboarding2)
 
 ## When it helps
 

@@ -1,16 +1,16 @@
 # QQ Research Skill
 
-[![Skill v0.1.0-rc.1](https://img.shields.io/badge/Skill-v0.1.0--rc.1-blue)](https://github.com/maidong-oss/qq-research-skill/releases/tag/v0.1.0-rc.1)
+[![Skill v0.1.0-rc.2](https://img.shields.io/badge/Skill-v0.1.0--rc.2-blue)](https://github.com/maidong-oss/qq-research-skill/releases/tag/v0.1.0-rc.2)
 
 让 Codex 在解决技术问题时查阅经过授权的 QQ 群经验，核对后续纠错，并引用原始消息或群文件。
 
-**独立 Skill 预览版 `0.1.0-rc.1`。** Skill 提供检索和证据判断指引，QQ Knowledge MCP 负责读取本地索引和验证群授权。合成数据可用于试用，无需 QQ 登录。 [QQ Knowledge MCP 源码](https://github.com/maidong-oss/qq-knowledge-mcp)
+**独立 Skill 预览版 `0.1.0-rc.2`。** Skill 提供检索和证据判断指引，QQ Knowledge MCP 负责读取本地索引和验证群授权。合成数据可用于试用，无需 QQ 登录。 [QQ Knowledge MCP 源码](https://github.com/maidong-oss/qq-knowledge-mcp)
 
 [English](README.en.md) · [安装](docs/INSTALL.md) · [兼容性](docs/COMPATIBILITY.md) · [同步](docs/SYNC.md) · [反馈与隐私](SECURITY.md)
 
-**Release 下载**　[skill.zip](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/skill.zip) · [SHA256 校验](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/SHA256SUMS.txt)
+**Release 下载**　[skill.zip](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.2/skill.zip) · [SHA256 校验](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.2/SHA256SUMS.txt)
 
-`0.1.0-rc.2` 候选更新合成评测器，发行待审批。QQ Knowledge MCP 已内置与候选包逐字节一致的 Skill 指引，可从已合并的源码开始离线试用。 [MCP 源码 ZIP](https://github.com/maidong-oss/qq-knowledge-mcp/archive/fd25074173f380079bd93b4252280093146d1996.zip) · [MCP 合成试用](https://github.com/maidong-oss/qq-knowledge-mcp/blob/fd25074173f380079bd93b4252280093146d1996/docs/SOURCE_TRIAL.md)
+`0.1.0-rc.2` 更新了合成评测器。QQ Knowledge MCP 已内置与候选包逐字节一致的 Skill 指引，可从已合并的源码开始离线试用。 [MCP 源码 ZIP](https://github.com/maidong-oss/qq-knowledge-mcp/releases/download/source-v0.2.0-rc.3-onboarding2/QQKnowledge-0.2.0-rc.3-onboarding2-source.zip) · [MCP 合成试用](https://github.com/maidong-oss/qq-knowledge-mcp/releases/download/source-v0.2.0-rc.3-onboarding2/SOURCE_TRIAL.md) · [MCP 纯源码预发布](https://github.com/maidong-oss/qq-knowledge-mcp/releases/tag/source-v0.2.0-rc.3-onboarding2)
 
 ## 适用问题
 
