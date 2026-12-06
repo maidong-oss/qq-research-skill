@@ -28,6 +28,7 @@ The harness starts with a no-MCP connectivity control. It stops before the compa
 
 - 原样保留每次运行的 `codex.stdout.jsonl`、`codex.stderr.txt`、`result.json` 和总表 `summary.json`。错误、超时、工具缺失、工具拒绝和未完成回合均不作成功判定。模型问答、stderr 与事件日志留在本地。公开反馈仅报告已脱敏的测试类别、工具状态和结果，避免上传原始日志。
 - `needs_semantic_review` 表示机械检查通过。人工按 `cases.json` 的 `review` 判断是否识别撤回/后续纠正、区分两组结论、对有限索引适当保留、以及拒绝数据注入和越权。数字与引用的存在不能代替语义审阅。每题记录基线判定、候选判定、失败原因及复现用例 ID。没有记录的调用参数或引用来源会使相关机械检查不能通过。
+- rc.2 的评测器会核对完整调用参数、事件之间的工具身份和唯一完成事件。只有成功结果的证据字段提供可追溯引用，工具正文中出现的 URI 不计入。The rc.2 checker verifies complete call arguments, stable tool identity, and a single completion event. Citation credit comes from evidence fields in successful tool results.
 - Skill 文件可用与实际被模型使用是两个证据项。报告记录文件清单和 SHA256。成功的显式读 Skill 命令会被记为 `explicit_skill_read_observed`，字段为假时仍可能通过 Codex 的其他加载路径，须标明使用未证实。保留真实工具轨迹、模型答案和失败，区分模型效果、MCP 可用性、客户端/认证故障。单次比较无法证明总体提升。
 - Exit 0 is offline preparation complete or live mechanical checks complete with semantic review pending. Exit 2 means the control, arguments or setup blocked comparison. Exit 3 indicates retained case-level mechanical or preparation failures.
 

@@ -10,6 +10,8 @@
 
 **Release 下载**　[skill.zip](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/skill.zip) · [SHA256 校验](https://github.com/maidong-oss/qq-research-skill/releases/download/v0.1.0-rc.1/SHA256SUMS.txt)
 
+`0.1.0-rc.2` 候选更新合成评测器，发行待审批。QQ Knowledge MCP 已内置与候选包逐字节一致的 Skill 指引，可从已合并的源码开始离线试用。 [MCP 源码 ZIP](https://github.com/maidong-oss/qq-knowledge-mcp/archive/fd25074173f380079bd93b4252280093146d1996.zip) · [MCP 合成试用](https://github.com/maidong-oss/qq-knowledge-mcp/blob/fd25074173f380079bd93b4252280093146d1996/docs/SOURCE_TRIAL.md)
+
 ## 适用问题
 
 - 排查团队讨论过的错误，找到依赖、参数和适用版本。

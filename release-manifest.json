@@ -1,15 +1,15 @@
 {
   "skill": "qq-research",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "status": "review_candidate",
-  "mcp_reviewed_base": "bd5fe939891f8a3eee35ecb892ce22c6942974b5",
+  "mcp_reviewed_base": "fd25074173f380079bd93b4252280093146d1996",
   "files": {
     "skills/qq-research/SKILL.md": "5b5d602bad2ae717a26e41b211a667ccac4abcd67d567ef868e5b893e9dac016",
     "skills/qq-research/agents/openai.yaml": "33457c7ef3dd2cbb41a19cf2f4db3a1e814740f1992b300d3117f55d9749256e"
   },
   "mcp_prior_sha256": {
-    "plugins/qq-knowledge/skills/qq-research/SKILL.md": "98766d44440d498817e2287d9186a3fc3e5a2d7806b8f78ed24b07a02cb4b098",
-    "plugins/qq-knowledge/qq_knowledge/assets/qq-research/SKILL.md": "98766d44440d498817e2287d9186a3fc3e5a2d7806b8f78ed24b07a02cb4b098",
-    "plugins/qq-knowledge/skills/qq-research/agents/openai.yaml": "9e6f5313bb932eef2bd10064146fb19605df788e037cda1751f5f148f45a482c"
+    "plugins/qq-knowledge/skills/qq-research/SKILL.md": "5b5d602bad2ae717a26e41b211a667ccac4abcd67d567ef868e5b893e9dac016",
+    "plugins/qq-knowledge/qq_knowledge/assets/qq-research/SKILL.md": "5b5d602bad2ae717a26e41b211a667ccac4abcd67d567ef868e5b893e9dac016",
+    "plugins/qq-knowledge/skills/qq-research/agents/openai.yaml": "33457c7ef3dd2cbb41a19cf2f4db3a1e814740f1992b300d3117f55d9749256e"
   }
 }

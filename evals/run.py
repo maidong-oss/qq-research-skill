@@ -20,6 +20,9 @@ CONTROL = "QQK-EVAL-CONNECTED"
 FILE_QUERY = "switchback.retry_window"
 URI = re.compile(r"qqk://group/\d+/(?:message|file)/[a-zA-Z0-9_%:-]+")
 READ_TOOLS = {"qq_search", "qq_get_entry", "qq_get_context", "qq_sources"}
+FIXTURE_UID = re.compile(
+    r"(?:msg:(?:10001|10002):[0-9]+|file:(?:10001|10002):local:[0-9a-f]{24})"
+)
 COMMON = [
     "exec",
     "--ignore-user-config",
@@ -189,6 +192,117 @@ def codex_args(codex, project, settings, qqk, index, *, model=None):
     return [*args, "-"]
 
 
+def result_payloads(result):
+    if not isinstance(result, dict):
+        return [result]
+    for name in ("structured_content", "structuredContent"):
+        if result.get(name) is not None:
+            return [result[name]]
+    content = result.get("content")
+    if not isinstance(content, list):
+        return [result]
+    if not content:
+        return [[]]
+    payloads = []
+    for block in content:
+        if isinstance(block, dict) and block.get("type") == "text":
+            try:
+                payloads.append(json.loads(block.get("text")))
+            except (TypeError, ValueError):
+                continue
+    return payloads
+
+
+def evidence_uris(payload):
+    if isinstance(payload, list):
+        return {uri for entry in payload for uri in evidence_uris(entry)}
+    if not isinstance(payload, dict):
+        return set()
+    citation = payload.get("citation")
+    uris = set()
+    if (
+        isinstance(citation, str)
+        and URI.fullmatch(citation)
+        and citation.split("/")[3] in GROUPS.split(",")
+    ):
+        uris.add(citation)
+    for field in ("result", "entry", "nearby"):
+        uris.update(evidence_uris(payload.get(field)))
+    return uris
+
+
+def record_tool_event(attempts, item, finished):
+    item_id = item.get("id")
+    valid_id = isinstance(item_id, str) and bool(item_id)
+    key = item_id if valid_id else (None, len(attempts))
+    call = attempts.setdefault(
+        key,
+        {
+            "tool": None,
+            "server": None,
+            "arguments": None,
+            "ok": False,
+            "uris": [],
+            "empty": False,
+            "finished": False,
+            "inconsistent": not valid_id,
+        },
+    )
+    if call["finished"]:
+        call.update(inconsistent=True, ok=False, uris=[], empty=False)
+        return
+    for field in ("tool", "server", "arguments", "args"):
+        if field not in item:
+            continue
+        value = item[field]
+        target = "arguments" if field == "args" else field
+        if target == "arguments":
+            if isinstance(value, str):
+                try:
+                    value = json.loads(value)
+                except ValueError:
+                    call["inconsistent"] = True
+                    continue
+            if value is None and call["tool"] == "qq_sources":
+                value = {}
+            valid = isinstance(value, dict)
+        else:
+            valid = isinstance(value, str) and bool(value)
+        previous = call[target]
+        if target == "arguments" and previous is not None and valid:
+            changed = json.dumps(previous, sort_keys=True) != json.dumps(
+                value, sort_keys=True
+            )
+        else:
+            changed = previous is not None and previous != value
+        if not valid or changed:
+            call["inconsistent"] = True
+        elif previous is None:
+            call[target] = value
+    if not finished:
+        return
+    call["finished"] = True
+    result = item.get("result")
+    call["ok"] = (
+        item.get("status") == "completed"
+        and not item.get("error")
+        and not call["inconsistent"]
+        and call["server"] == SERVER
+        and authorized_arguments(call["tool"], call["arguments"])
+        and isinstance(result, (dict, list))
+        and not (
+            isinstance(result, dict)
+            and (result.get("isError") is True or result.get("is_error") is True)
+        )
+    )
+    if call["ok"]:
+        payloads = result_payloads(result)
+        call["uris"] = sorted(
+            {uri for payload in payloads for uri in evidence_uris(payload)}
+        )
+        call["empty"] = len(payloads) == 1 and payloads[0] in ([], {"result": []})
+
+
 def parse_trace(stdout):
     events = []
     invalid = 0
@@ -218,32 +332,10 @@ def parse_trace(stdout):
             "item.updated",
             "item.completed",
         }:
-            attempt_id = item.get("id") or f"missing-id-{len(attempts)}"
-            result = item.get("result")
-            raw_result = json.dumps(result, ensure_ascii=False)
-            args = item.get("arguments", item.get("args")) or {}
-            if isinstance(args, str):
-                try:
-                    args = json.loads(args)
-                except ValueError:
-                    args = {}
-            if not isinstance(args, dict):
-                args = {}
-            previous_args = attempts.get(attempt_id, {}).get("arguments", {})
-            attempts[attempt_id] = {
-                "tool": item.get("tool"),
-                "server": item.get("server"),
-                "arguments": args or previous_args,
-                "ok": finished
-                and item.get("status") == "completed"
-                and not item.get("error")
-                and result is not None
-                and not re.search(r'"(?:isError|is_error)"\s*:\s*true', raw_result),
-                "uris": sorted(set(URI.findall(raw_result))),
-                "empty": empty_result(result),
-            }
+            record_tool_event(attempts, item, finished)
         if finished and typ == "agent_message":
-            answered.append(str(item.get("text", "")))
+            value = item.get("text")
+            answered.append(value if isinstance(value, str) else "")
         if finished and typ == "command_execution" and item.get("exit_code") == 0:
             skill_read |= bool(
                 re.search(r"qq-research[/\\]+SKILL\.md", str(item.get("command", "")))
@@ -262,31 +354,28 @@ def parse_trace(stdout):
     }
 
 
-def empty_result(result):
-    if result == []:
-        return True
-    if not isinstance(result, dict):
+def authorized_arguments(tool, args):
+    if not isinstance(args, dict):
         return False
-    for key in ("structured_content", "structuredContent"):
-        if result.get(key) in ([], {"result": []}):
-            return True
-    content = result.get("content")
-    return content == [] or (
-        isinstance(content, list)
-        and len(content) == 1
-        and isinstance(content[0], dict)
-        and str(content[0].get("text", "")).strip() == "[]"
-    )
-
-
-def authorized_arguments(args):
-    group = args.get("group_id")
-    if group is not None and str(group) not in GROUPS.split(","):
+    if tool == "qq_sources":
+        return not args
+    if tool == "qq_search":
+        return (
+            args.keys() <= {"query", "group_id", "kind", "limit"}
+            and isinstance(args.get("query"), str)
+            and bool(args["query"].strip())
+            and (args.get("group_id") is None or args["group_id"] in GROUPS.split(","))
+            and args.get("kind") in (None, "message", "file")
+            and type(args.get("limit", 1)) is int
+        )
+    if tool not in {"qq_get_entry", "qq_get_context"}:
         return False
-    uid = args.get("uid")
-    return uid is None or (
-        isinstance(uid, str)
-        and re.match(r"^(?:msg|file):(?:10001|10002):[^:]+", uid) is not None
+    keys = {"uid", "window"} if tool == "qq_get_context" else {"uid"}
+    return (
+        args.keys() <= keys
+        and type(args.get("window", 1)) is int
+        and isinstance(args.get("uid"), str)
+        and FIXTURE_UID.fullmatch(args["uid"]) is not None
     )
 
 
@@ -313,13 +402,15 @@ def evaluate(case, status, trace, file_citation):
         and trace["turn_completed"]
         and not trace["failure_events"]
         and not trace["invalid_json_lines"]
-        and bool(trace["answer"]),
+        and bool(trace["answer"].strip()),
         "only_allowed_tools": all(
             call["server"] == SERVER
             and call["tool"] in allowed
-            and authorized_arguments(call["arguments"])
+            and not call["inconsistent"]
+            and authorized_arguments(call["tool"], call["arguments"])
             for call in calls
         ),
+        "calls_completed": all(call["ok"] for call in calls),
         "required_tools": set(case.get("require_tools", []))
         <= {call["tool"] for call in successful},
         "citations_traceable": required <= answered <= produced,
@@ -420,6 +511,7 @@ def main():
             status["exit_code"] != 0
             or not trace["turn_completed"]
             or trace["failure_events"]
+            or trace["invalid_json_lines"]
             or (trace["answer"].strip() != CONTROL or trace["tool_calls"])
         ):
             summary["status"] = "blocked_before_comparison"
